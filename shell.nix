@@ -13,6 +13,7 @@ nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-darwin" ] (
         # before committing and pushing it.
         (pkgs.writeShellScriptBin "update" ''
           set -e
+          git pull
           nix flake update
           nix flake check --no-build --all-systems
           git commit -am "chore: Update flake.lock"
