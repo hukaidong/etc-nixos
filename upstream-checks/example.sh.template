@@ -4,7 +4,7 @@
 # TEMPLATE upstream check -- copy me, do not run me directly.
 # =============================================================================
 #
-# `upstream-check` (the mkUpstreamCheck runner in ../flake.nix) sweeps every
+# `upstream-check` (the runner in ../shell.nix) sweeps every
 # `*.sh` file in this directory, so this template deliberately ends in
 # `.template` and is ignored until you copy it:
 #
@@ -20,7 +20,8 @@
 # Conventions:
 #   * bash, executable, starting with `#!/usr/bin/env bash`;
 #   * print a short explanation of what was probed and what to do next;
-#   * assume `git`, `jq` and `nix` are on PATH (the dev shell provides them);
+#   * assume `git`, `jq`, `curl` and `nix` are on PATH (the dev shell provides
+#     them);
 #   * find the repo root with `git rev-parse --show-toplevel`;
 #   * probe the *real* thing the workaround dodges, e.g. "does upstream build
 #     with its tests enabled" -- usually the exit status of `nix build`.

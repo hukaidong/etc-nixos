@@ -29,6 +29,7 @@ nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-darwin" ] (
           runtimeInputs = with pkgs; [
             jq
             git
+            curl
           ];
           text = ''
             root="$(git rev-parse --show-toplevel)"
