@@ -26,7 +26,7 @@
     tmp.useTmpfs = false;
   };
 
-  system.stateVersion = "25.11";
+  system.stateVersion = "26.05";
 
   programs.nix-index-database.comma.enable = true;
 
