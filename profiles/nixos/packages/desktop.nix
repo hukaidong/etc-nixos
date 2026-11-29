@@ -5,7 +5,8 @@
     # polonium
     telegram-desktop
     obs-studio
-    mpv
+    # Without yt-dlp, which drags in deno and its from-source V8 build
+    (mpv.override { youtubeSupport = false; })
     maim
     flameshot
 

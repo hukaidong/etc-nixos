@@ -9,6 +9,11 @@ in
   unstable = import inputs.nixpkgs-unstable {
     inherit system;
     config.allowUnfree = true;
+    # Zotero 10 still runs on Firefox ESR 140, which is end-of-life;
+    # drop once Zotero 11 (ESR 153) lands.
+    config.permittedInsecurePackages = [
+      "firefox-esr-140-bin-unwrapped-140.17.0esr"
+    ];
   };
 
   # Daily updated AI tools, e.g. pkgs.ai-tools.claude-code

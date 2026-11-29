@@ -12,7 +12,8 @@
     home.packages = with pkgs; [
       # Productivity applications
       keepassxc
-      zotero
+      # Stable's source-built Firefox ESR 140 no longer compiles on 26.05
+      unstable.zotero
       zathura
       thunderbird
       discord
