@@ -198,11 +198,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795918511,
-        "narHash": "sha256-2br4fWBm/ZSlvKzdxUY1pPqpaagYNXzRPFT58JTOW0I=",
+        "lastModified": 1796014004,
+        "narHash": "sha256-vl4rTnTGo3gluKEWTSxpvXQCCy7/NhXMzIU4st7U6kc=",
         "owner": "kd-lapwings",
         "repo": "lapwingqt",
-        "rev": "3f459fd10e489dffff428aa508b6142617f94d2b",
+        "rev": "35cb8fc98e5e2a379401aca239f35718bb7a4198",
         "type": "github"
       },
       "original": {
