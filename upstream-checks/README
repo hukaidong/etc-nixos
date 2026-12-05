@@ -61,20 +61,6 @@ Current checks
         since Zotero will not open a database upgraded by a newer major
         version.  Run `update` first to probe the latest upstream.
 
-    yt-dlp.sh
-        yt-dlp runs YouTube's JavaScript challenges with deno, and the
-        release-26.05 backport of deno 2.9.8 brought in rusty-v8 150.4.0,
-        whose `gn gen` fails with the gn that 26.05 ships ("Assignment had no
-        effect" in build/toolchain/gcc_toolchain.gni).  deno, yt-dlp and
-        mpv, whose wrapper puts yt-dlp on its PATH, are therefore uncached
-        and fail to build.  The backport was reverted on release-26.05
-        (a2f6dfcf86) but had not yet reached the nixos-26.05 channel.
-        Workaround: profiles/nixos/packages/desktop.nix installs mpv with
-        youtubeSupport = false.  The probe looks up stable's stock mpv on
-        cache.nixos.org for the locked nixpkgs and clears once Hydra has
-        built it, yt-dlp and deno included.  Run `update` first to probe the
-        latest upstream.
-
     Add a probe here when a version gate cannot see every way the workaround
     becomes unnecessary, or when only a real build (or Hydra's verdict on one)
     can tell whether upstream is fixed.
