@@ -14,6 +14,7 @@
 
   # Unfree packages prior to flatpak managed
   services.flatpak.enable = true;
+  environment.systemPackages = [ pkgs.gnome-software ];
 
   services.ollama.enable = true;
   services.ollama.package = pkgs.unstable.ollama-rocm;
