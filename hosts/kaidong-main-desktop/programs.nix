@@ -12,6 +12,9 @@
     dshWeb.enable = true;
   };
 
+  # Unfree packages prior to flatpak managed
+  services.flatpak.enable = true;
+
   services.ollama.enable = true;
   services.ollama.package = pkgs.unstable.ollama-rocm;
 
