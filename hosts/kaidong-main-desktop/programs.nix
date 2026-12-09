@@ -1,4 +1,14 @@
-{ pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+let
+  # Flatpak's NixOS module asserts xdg.portal.enable, which only the Plasma 6
+  # session provides here, so flatpak is limited to Kaidong-Main-Desktop-Plasma.
+  plasma6 = config.kaidong-desktop.desktopEnvironment.session == "plasma6";
+in
 {
   kaidong-desktop.programs.emacs = {
     enable = true;
@@ -12,12 +22,17 @@
     dshWeb.enable = true;
   };
 
-  # Unfree packages prior to flatpak managed
-  services.flatpak.enable = true;
-  environment.systemPackages = [ pkgs.gnome-software ];
+  services = {
+    # Unfree packages prior to flatpak managed
+    flatpak.enable = lib.mkIf plasma6 true;
 
-  services.ollama.enable = true;
-  services.ollama.package = pkgs.unstable.ollama-rocm;
+    ollama = {
+      enable = true;
+      package = pkgs.unstable.ollama-rocm;
+    };
+  };
+
+  environment.systemPackages = lib.optional plasma6 pkgs.gnome-software;
 
   nixpkgs.config.rocmSupport = true;
 }
