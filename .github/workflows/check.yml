@@ -1,5 +1,6 @@
 # Evaluates every flake check (each machine's system, the Mac's included, and
-# the VM tests) on every push, and builds the formatting check, which is cheap.
+# the VM tests) on every push, and builds the formatting check and the VM test
+# drivers, which are cheap.
 # Building the machines and booting the VM tests is left to `nix flake check`
 # on a machine. The Mac Studio's self-hosted runners belong to kd-lapwings and
 # cannot serve this repository, so this runs on GitHub's hosted runners.
@@ -32,3 +33,7 @@ jobs:
         run: nix flake check --no-build --all-systems
       - name: Check formatting and lints
         run: nix build --print-build-logs .#checks.x86_64-linux.formatting
+      # Building a VM test's driver type-checks its test script without
+      # booting any VM, which evaluation alone does not do.
+      - name: Type-check the VM test scripts
+        run: nix build --print-build-logs .#checks.x86_64-linux.virtualisation-test.driver

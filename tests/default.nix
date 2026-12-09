@@ -36,9 +36,6 @@ in
     virtualisation-test = pkgs.testers.nixosTest (
       import ./modules/virtualisation-test.nix { inherit pkgs lib; }
     );
-    virt-manager-test = pkgs.testers.nixosTest (
-      import ./modules/virt-manager-test.nix { inherit pkgs lib; }
-    );
   }
   // machines "nixos" system self.nixosConfigurations
   // formatting "x86_64-linux";

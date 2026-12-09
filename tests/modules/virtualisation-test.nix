@@ -60,10 +60,11 @@ in
     };
   };
 
+  # Each node is available to the script as a variable named after it, with
+  # dashes as underscores (`all-enabled` is `all_enabled`); the driver does not
+  # provide a `nodes` lookup table.
   testScript = ''
     # Test all enabled
-    all_enabled = nodes["all-enabled"]
-
     # Check Docker
     all_enabled.wait_for_unit("docker.service")
     all_enabled.succeed("systemctl is-active docker")
@@ -79,8 +80,6 @@ in
     all_enabled.succeed("command -v podman-compose")
 
     # Test Docker only
-    docker_only = nodes["docker-only"]
-
     docker_only.wait_for_unit("docker.service")
     docker_only.succeed("systemctl is-active docker")
     docker_only.succeed("command -v docker")
@@ -91,8 +90,6 @@ in
     docker_only.fail("command -v podman-compose")
 
     # Test Podman only
-    podman_only = nodes["podman-only"]
-
     podman_only.succeed("command -v podman")
 
     # Verify other components are not installed
@@ -102,8 +99,6 @@ in
     podman_only.fail("command -v podman-compose")
 
     # Test all disabled
-    all_disabled = nodes["all-disabled"]
-
     # Verify no container runtimes are active
     all_disabled.fail("systemctl is-active docker")
     all_disabled.fail("command -v docker")
