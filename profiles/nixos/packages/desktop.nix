@@ -20,6 +20,7 @@
     ai-tools.claude-code
     ai-tools.claude-desktop
     ai-tools.dsh
+    ai-tools.codex
 
     # required by opencode
     bun
