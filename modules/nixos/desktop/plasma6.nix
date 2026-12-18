@@ -30,6 +30,32 @@ in
 
     environment.systemPackages = with pkgs; [
       aha # Required by Info Center
+      kdePackages.gwenview
     ];
+
+    # Open images in Gwenview. The i3 sessions ship feh, which is absent here.
+    # A user's ~/.config/mimeapps.list still overrides these defaults.
+    xdg.mime.defaultApplications = lib.genAttrs [
+      "image/avif"
+      "image/bmp"
+      "image/gif"
+      "image/heif"
+      "image/jpeg"
+      "image/jxl"
+      "image/png"
+      "image/svg+xml"
+      "image/svg+xml-compressed"
+      "image/tiff"
+      "image/webp"
+      "image/x-icns"
+      "image/x-ico"
+      "image/x-portable-bitmap"
+      "image/x-portable-graymap"
+      "image/x-portable-pixmap"
+      "image/x-tga"
+      "image/x-webp"
+      "image/x-xbitmap"
+      "image/x-xpixmap"
+    ] (_: "org.kde.gwenview.desktop");
   };
 }
