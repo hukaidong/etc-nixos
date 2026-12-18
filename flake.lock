@@ -193,11 +193,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797496282,
-        "narHash": "sha256-R1LkayZ7dGqop6AgA9Gzz+8trUaHrnUdl2FroACTBu4=",
+        "lastModified": 1797577335,
+        "narHash": "sha256-g6h04RoQcYWmrQKNXZtOjo5E0e0Ddjf3qKGC3k2UqO0=",
         "owner": "kd-lapwings",
         "repo": "lapwingqt",
-        "rev": "38dd4338374cc3579b32f1f0576ea5b55dd1a2d8",
+        "rev": "a5d993043ad52bbb400c9eff31aa1e721d75aeb4",
         "type": "github"
       },
       "original": {
@@ -211,11 +211,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1797495694,
-        "narHash": "sha256-Mwuep5mIC5OjM6+XWF/0HUGj+LWQNKCX0qW85nMUzxo=",
+        "lastModified": 1797576394,
+        "narHash": "sha256-536OGSt6nn+Ev9phcyGvqfb9Wss2w+aP8mI30Ncq8Qc=",
         "owner": "kd-lapwings",
         "repo": "lapwingtools-rs",
-        "rev": "0546a2107c7497f8ad0f0ebc749d532cc3db078c",
+        "rev": "d162f109a7fc2a260206d8a3e8d31179bfc5aa15",
         "type": "github"
       },
       "original": {
@@ -232,11 +232,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1797499250,
-        "narHash": "sha256-Ok2HCXOsiHl3UUceh8AZQFVYEk6N9x+XtvEjAAg00S4=",
+        "lastModified": 1797575222,
+        "narHash": "sha256-1eJ/zJMx6BCLiOOa3lARjYCdCuYdCVzQfoimg0XJK+M=",
         "owner": "numtide",
         "repo": "nix-ai-tools",
-        "rev": "9a7d0a883d1da85d420eb58839fba7b857b213c7",
+        "rev": "3d6255d718dd9b524da748c34378cb5c4a875e3b",
         "type": "github"
       },
       "original": {
