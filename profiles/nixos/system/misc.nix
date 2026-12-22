@@ -9,7 +9,7 @@
       trusted-users = [ "kaidong" ];
       secret-key-files = [ "/etc/nix/digix-nix.key" ];
 
-      # Prebuilt pkgs.ai-tools (numtide/nix-ai-tools) packages, so Rust
+      # Prebuilt pkgs.ai-tools (numtide/llm-agents.nix) packages, so Rust
       # tools such as codex are fetched instead of compiled locally. Hits
       # only while that input keeps its own nixpkgs (no `follows`).
       extra-substituters = [ "https://cache.numtide.com" ];

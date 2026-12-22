@@ -17,7 +17,7 @@ in
   };
 
   # Daily updated AI tools, e.g. pkgs.ai-tools.claude-code
-  ai-tools = inputs.nix-ai-tools.packages.${system};
+  ai-tools = inputs.llm-agents.packages.${system};
 
   # Plover and its plugins, e.g. pkgs.plover-flake.plover.withPlugins
   plover-flake = inputs.plover-flake.packages.${system};
