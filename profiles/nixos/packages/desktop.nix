@@ -24,6 +24,9 @@
     # required by opencode
     bun
 
+    # codex's sandbox uses bwrap from PATH before its bundled copy
+    bubblewrap
+
     # paper document scanning
     xsane
     unpaper
