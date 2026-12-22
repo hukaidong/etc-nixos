@@ -10,7 +10,7 @@ let
   plasma6 = config.kaidong-desktop.desktopEnvironment.session == "plasma6";
 in
 {
-  kaidong-desktop.programs.emacs = {
+  programs.doom-emacs = {
     enable = true;
     enableMailSupport = true;
     enableService = true;

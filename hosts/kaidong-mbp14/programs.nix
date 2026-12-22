@@ -1,5 +1,5 @@
 {
-  kaidong-desktop.programs.emacs = {
+  programs.doom-emacs = {
     enable = true;
   };
 }

@@ -29,6 +29,21 @@
         "type": "github"
       }
     },
+    "doom-config": {
+      "locked": {
+        "lastModified": 1797908802,
+        "narHash": "sha256-uNQm2bFx5g+GG09W9Tb5GnCdoie0A2B9tnSQ0xOuAzI=",
+        "owner": "hukaidong",
+        "repo": "dotconfig-doom",
+        "rev": "0a9af10f1790bd30d255d9ad400f698afcb655d2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "hukaidong",
+        "repo": "dotconfig-doom",
+        "type": "github"
+      }
+    },
     "fakwin": {
       "inputs": {
         "flake-parts": "flake-parts",
@@ -539,6 +554,7 @@
     },
     "root": {
       "inputs": {
+        "doom-config": "doom-config",
         "fakwin": "fakwin",
         "fontconfig": "fontconfig",
         "home-manager": "home-manager",

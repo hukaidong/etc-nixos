@@ -68,8 +68,9 @@ attribute set.
 GitHub Actions (.github/workflows/check.yml) runs `nix flake check --no-build
 --all-systems` and builds the formatting check on every push. The private
 inputs need two repository secrets, read tokens for each owner's repositories:
-HUKAIDONG_READ_TOKEN for hukaidong/flake-fonts, and KD_LAPWINGS_READ_TOKEN
-for kd-lapwings/lapwingqt and kd-lapwings/lapwingtools-rs.
+HUKAIDONG_READ_TOKEN for hukaidong/flake-fonts and hukaidong/dotconfig-doom,
+and KD_LAPWINGS_READ_TOKEN for kd-lapwings/lapwingqt and
+kd-lapwings/lapwingtools-rs.
 
 
 Extending

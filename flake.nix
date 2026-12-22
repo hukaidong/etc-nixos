@@ -14,6 +14,7 @@
     sops-nix.url = "github:Mic92/sops-nix";
     treefmt-nix.url = "github:numtide/treefmt-nix";
     fontconfig.url = "github:hukaidong/flake-fonts";
+    doom-config.url = "github:hukaidong/dotconfig-doom";
     lapwingqt.url = "github:kd-lapwings/lapwingqt";
 
     nix-index-database.inputs.nixpkgs.follows = "nixpkgs";

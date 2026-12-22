@@ -21,7 +21,7 @@ jobs:
       # Public inputs are fetched with the workflow's own token, which only
       # raises GitHub's rate limit. The private ones need a read token from
       # each owner, as Nix picks a token by the longest matching prefix:
-      #   HUKAIDONG_READ_TOKEN    hukaidong/flake-fonts
+      #   HUKAIDONG_READ_TOKEN    hukaidong/flake-fonts, hukaidong/dotconfig-doom
       #   KD_LAPWINGS_READ_TOKEN  kd-lapwings/lapwingqt, kd-lapwings/lapwingtools-rs
       # Each can be a fine-grained personal access token owned by that account
       # with read-only Contents access to those repositories.
