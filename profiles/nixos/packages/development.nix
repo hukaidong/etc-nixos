@@ -7,8 +7,8 @@
     unzip
     rclone
 
-    # devenv perfers unstable packages for quicker iteration
-    unstable.devenv
+    # Unstable's Nix 2.35 fork fails with libgit2 2.0. See upstream-checks/devenv.sh.
+    devenv
 
     # Development utilities
     bat

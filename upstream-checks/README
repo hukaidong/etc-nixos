@@ -43,6 +43,15 @@ probe shapes.  Copy it, do not run it in place:
 Current checks
 --------------
 
+    devenv.sh
+        Unstable devenv 2.4.0 builds its Nix 2.35 fork with libgit2 2.0,
+        which changed the Git status and indexer APIs used by nix-fetchers.
+        profiles/nixos/packages/development.nix uses stable devenv until
+        cache.nixos.org has the full unstable devenv output for the locked
+        x86_64-linux configuration.  A cache miss can also mean the build is
+        pending.  After a lock update, run upstream-check and restore
+        unstable.devenv once this check reports CLEAR.
+
     zotero.sh
         Stable Zotero 9 runs on a Firefox ESR 140 built from source, and
         the backport in NixOS/nixpkgs#592506 moved every Firefox below 154
