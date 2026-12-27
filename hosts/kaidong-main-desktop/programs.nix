@@ -19,7 +19,13 @@ in
   kaidong-desktop.services = {
     davMail.enable = true;
     davMail-backup.enable = true;
-    dshWeb.enable = true;
+    dshWeb = {
+      enable = true;
+      proxy = {
+        enable = plasma6;
+        subnet = "192.168.1.0/24";
+      };
+    };
   };
 
   services = {

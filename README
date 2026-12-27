@@ -73,6 +73,33 @@ and KD_LAPWINGS_READ_TOKEN for kd-lapwings/lapwingqt and
 kd-lapwings/lapwingtools-rs.
 
 
+DSH on the local network
+------------------------
+
+Kaidong-Main-Desktop-Plasma serves https://kaidong-main-desktop.local/
+over IPv4 while kaidong's dsh-web user service is running. Avahi publishes
+the name over mDNS. For clients without mDNS, map that name to the
+desktop's LAN address. The allowed subnet is set in the host's programs.nix.
+
+Use `mkpasswd --method=bcrypt --rounds=10` and put only its output in
+`dsh-web-password-hash` in the encrypted secrets/secrets.yaml. SOPS renders
+the nginx password file at activation. The username is kaidong. Anyone with
+this password gets owner access to the agent and can run commands as kaidong.
+
+Before entering the password, verify the self-signed certificate against
+the fingerprint shown on the desktop by running
+
+    nix shell nixpkgs#openssl -c openssl x509 -noout -sha256 -fingerprint -in /var/lib/dsh-web-proxy/nginx.crt
+
+The setup service checks the certificate on startup and replaces it when
+less than 30 days remain. Verify the new fingerprint after replacement.
+Only the public nginx.crt should be copied to clients.
+
+The Plasma service uses a DSH authentication provider that checks a private
+per-boot key sent by nginx. Direct connections to port 3080 cannot sign in.
+Manual DSH launches and the i3 service retain DSH's stock token login.
+
+
 Extending
 ---------
 
