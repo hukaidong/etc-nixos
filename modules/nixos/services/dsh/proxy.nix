@@ -125,6 +125,11 @@ in
       };
     };
 
-    networking.firewall.allowedTCPPorts = [ 443 ];
+    networking = {
+      # Give browsers on the desktop a local route even without mDNS.
+      # Other LAN devices still use the address published by Avahi.
+      hosts."127.0.0.1" = [ host ];
+      firewall.allowedTCPPorts = [ 443 ];
+    };
   };
 }
